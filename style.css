@@ -1,0 +1,230 @@
+/* style.css */
+
+:root {
+    --bg-color-dark: #1a0a20;
+    --gaming-blue: #00e5ff;
+    --gaming-purple: #9d00ff;
+    --neon-green: #39ff14;
+    --text-color-light: #f0f0f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Audiowide', sans-serif;
+    background-color: var(--bg-color-dark);
+    color: var(--text-color-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Sembunyikan scrollbar */
+    position: relative;
+}
+
+/* Star Background Effect */
+.stars-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="gray" opacity="0.1"><circle cx="5" cy="5" r="1"/><circle cx="50" cy="50" r="1"/><circle cx="95" cy="95" r="1"/></svg>') repeat;
+    animation: move-stars 100s linear infinite;
+    z-index: -2;
+}
+
+@keyframes move-stars {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+/* Firefighter Container */
+.firefighter-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    z-index: 10;
+}
+
+.firefighter-icon {
+    font-size: 5rem;
+    color: var(--gaming-blue);
+    text-shadow: 0 0 10px var(--gaming-blue), 0 0 20px var(--gaming-blue);
+    position: relative;
+    padding-bottom: 20px; /* Ruang untuk "selang" air */
+}
+
+/* Water Emitter - Tempat keluarnya air */
+.water-emitter {
+    position: absolute;
+    bottom: 50px; /* Posisi relatif ke ikon pemadam */
+    left: calc(50% + 20px); /* Sesuaikan posisi agar tampak keluar dari selang */
+    width: 20px;
+    height: 20px;
+    /* background-color: rgba(255, 255, 255, 0.5); /* Untuk debugging */ */
+    border-radius: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Main Content */
+.main-content {
+    text-align: center;
+    z-index: 1;
+}
+
+.game-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 3.5rem;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+    margin-bottom: 1rem;
+    animation: neon-blink 1.5s ease-in-out infinite alternate;
+}
+
+/* Glitch Effect - dari contoh sebelumnya */
+.glitch-effect {
+    position: relative;
+    display: inline-block; /* Penting untuk efek glitch */
+}
+
+.glitch-effect:before,
+.glitch-effect:after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-color-dark); /* Sesuaikan dengan background utama */
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
+    text-shadow: 0 0 5px var(--gaming-blue); /* Warna glitch */
+}
+
+.glitch-effect:before {
+    left: -2px;
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch-effect:after {
+    left: 2px;
+    animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+
+/* Glitch keyframes (sama seperti sebelumnya) */
+@keyframes glitch-anim-1 { /* ... (ambil dari kode sebelumnya) ... */
+    0% { clip: rect(21px, 9999px, 85px, 0); }
+    10% { clip: rect(61px, 9999px, 87px, 0); }
+    20% { clip: rect(41px, 9999px, 60px, 0); }
+    30% { clip: rect(101px, 9999px, 115px, 0); }
+    40% { clip: rect(20px, 9999px, 80px, 0); }
+    50% { clip: rect(130px, 9999px, 145px, 0); }
+    60% { clip: rect(41px, 9999px, 89px, 0); }
+    70% { clip: rect(113px, 9999px, 142px, 0); }
+    80% { clip: rect(22px, 9999px, 88px, 0); }
+    90% { clip: rect(100px, 9999px, 120px, 0); }
+    100% { clip: rect(1px, 9999px, 11px, 0); }
+}
+
+@keyframes glitch-anim-2 { /* ... (ambil dari kode sebelumnya) ... */
+    0% { clip: rect(61px, 9999px, 87px, 0); }
+    10% { clip: rect(101px, 9999px, 115px, 0); }
+    20% { clip: rect(130px, 9999px, 145px, 0); }
+    30% { clip: rect(20px, 9999px, 80px, 0); }
+    40% { clip: rect(113px, 9999px, 142px, 0); }
+    50% { clip: rect(21px, 9999px, 85px, 0); }
+    60% { clip: rect(100px, 9999px, 120px, 0); }
+    70% { clip: rect(22px, 9999px, 88px, 0); }
+    80% { clip: rect(41px, 9999px, 60px, 0); }
+    90% { clip: rect(1px, 9999px, 11px, 0); }
+    100% { clip: rect(41px, 9999px, 89px, 0); }
+}
+
+
+@keyframes neon-blink {
+    from { text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green), 0 0 30px var(--neon-green); }
+    to { text-shadow: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green), 0 0 15px var(--neon-green); }
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: var(--gaming-purple);
+    text-shadow: 0 0 5px var(--gaming-purple);
+    margin-top: 1rem;
+    animation: flicker 2s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; text-shadow: 0 0 5px var(--gaming-purple); }
+    20%, 24%, 55% { opacity: 0.8; text-shadow: none; }
+}
+
+.play-button {
+    font-family: 'Press Start 2P', cursive;
+    background-color: var(--gaming-purple);
+    color: var(--text-color-light);
+    border: 2px solid var(--gaming-blue);
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    margin-top: 2rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--gaming-purple), 0 0 30px var(--gaming-blue);
+    transition: all 0.3s ease;
+}
+
+.play-button:hover {
+    background-color: var(--gaming-blue);
+    color: var(--bg-color-dark);
+    box-shadow: 0 0 20px var(--gaming-blue), 0 0 40px var(--gaming-purple);
+    transform: scale(1.05);
+}
+
+/* Animated Message Container for particles */
+.animated-message-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+/* Particle styles (akan dibuat di JS) */
+.water-particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    opacity: 0;
+    background: radial-gradient(circle, rgba(var(--r), var(--g), var(--b), 0.8) 0%, rgba(var(--r), var(--g), var(--b), 0) 70%);
+    box-shadow: 0 0 5px rgba(var(--r), var(--g), var(--b), 0.5);
+    animation: particle-fly 2s forwards;
+    will-change: transform, opacity;
+}
+
+/* Heart & Letter 'D' specific particles */
+.water-particle.shape-heart {
+    animation: particle-fly-shape 2s forwards;
+}
+
+.water-particle.shape-d {
+    animation: particle-fly-shape 2s forwards;
+}
+
+/* Keyframes for particle movement (initial version) */
+/* Nanti akan diatur per partikel dengan JS */
+@keyframes particle-fly {
+    from { transform: translate(0, 0) scale(0); opacity: 0.8; }
+    to { transform: translate(var(--x-dest), var(--y-dest)) scale(1); opacity: 0; }
+}
